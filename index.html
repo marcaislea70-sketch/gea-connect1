@@ -1,0 +1,1330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GEA Connect — Réseau Anciens & Étudiants</title>
+
+  <!-- Premium fonts (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Warm luxury palette */
+      --bg0:#07070a;
+      --bg1:#0b0b12;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.10);
+      --line2: rgba(255,255,255,.14);
+
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.66);
+      --muted2: rgba(255,255,255,.54);
+
+      --gold: #d6b36c;
+      --champ: #f4e7c7;
+      --warm: #ff8a5b;
+      --mint: #6fe7c5;
+      --blue: #7aa2ff;
+
+      --shadow: 0 25px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 22px;
+      --radius2: 16px;
+
+      --serif: "Playfair Display", ui-serif, Georgia, serif;
+      --sans: "Manrope", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(900px 700px at 18% 10%, rgba(214,179,108,.18), transparent 62%),
+        radial-gradient(750px 600px at 85% 18%, rgba(255,138,91,.15), transparent 60%),
+        radial-gradient(900px 720px at 55% 110%, rgba(111,231,197,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    button,input,select,textarea{font-family:inherit}
+
+    /* Subtle noise overlay (lux texture) */
+    .noise{
+      pointer-events:none;
+      position:fixed; inset:0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.18'/%3E%3C/svg%3E");
+      opacity:.18;
+      mix-blend-mode: overlay;
+    }
+
+    .wrap{max-width:1160px; margin:0 auto; padding:28px 18px 64px;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between; gap:14px;
+      padding:18px 18px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.04));
+      box-shadow: var(--shadow2);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{
+      display:flex; flex-direction:column; gap:6px; min-width: 240px;
+    }
+    .brand .kicker{
+      display:flex; align-items:center; gap:10px;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(214,179,108,.35);
+      background: rgba(214,179,108,.10);
+      color: rgba(244,231,199,.92);
+      font-size: 12px;
+      letter-spacing:.02em;
+      white-space:nowrap;
+    }
+    .badge .dot{width:7px; height:7px; border-radius:50%; background: var(--gold); box-shadow:0 0 0 6px rgba(214,179,108,.15)}
+    .brand h1{
+      margin:0;
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 22px;
+      letter-spacing:.2px;
+      line-height: 1.05;
+    }
+    .brand p{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      max-width: 520px;
+    }
+
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .btn{
+      cursor:pointer;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      color: var(--text);
+      background: rgba(255,255,255,.05);
+      padding:10px 12px;
+      font-weight: 650;
+      font-size: 13px;
+      letter-spacing:.01em;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease, box-shadow .15s ease;
+      box-shadow: 0 0 0 rgba(0,0,0,0);
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,179,108,.45);
+      background: rgba(255,255,255,.07);
+      box-shadow: 0 12px 28px rgba(0,0,0,.25);
+    }
+    .btn.primary{
+      border-color: rgba(214,179,108,.55);
+      background: linear-gradient(180deg, rgba(214,179,108,.20), rgba(255,255,255,.05));
+    }
+    .btn.ghost{
+      background: transparent;
+      color: var(--muted);
+    }
+
+    /* Layout */
+    .hero{
+      margin-top: 16px;
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background:
+        radial-gradient(900px 500px at 12% 10%, rgba(255,138,91,.12), transparent 55%),
+        radial-gradient(700px 500px at 85% 35%, rgba(214,179,108,.12), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-inner{
+      padding:18px 18px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:14px;
+      flex-wrap:wrap;
+    }
+    .hero h2{
+      margin:0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .hero .sub{
+      margin:6px 0 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .stats{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;
+    }
+    .stat{
+      min-width: 155px;
+      padding:12px 12px;
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(0,0,0,.14);
+      backdrop-filter: blur(8px);
+    }
+    .stat .n{
+      font-weight: 850;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .stat .t{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      .brand{min-width:auto}
+    }
+
+    .card{
+      border-radius: var(--radius);
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      box-shadow: var(--shadow2);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .card-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-head h3{
+      margin:0;
+      font-size: 13px;
+      letter-spacing:.12em;
+      text-transform: uppercase;
+      color: rgba(244,231,199,.9);
+    }
+    .card-head .meta{
+      color: var(--muted);
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .card-body{padding:14px 16px}
+
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .field{display:flex; flex-direction:column; gap:6px; flex:1 1 170px}
+    label{font-size:12px; color: var(--muted)}
+    input,select,textarea{
+      width:100%;
+      padding:11px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.20);
+      color: var(--text);
+      outline:none;
+      transition: border-color .15s ease, background .15s ease;
+    }
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(214,179,108,.50);
+      background: rgba(0,0,0,.26);
+    }
+    input::placeholder, textarea::placeholder{color: rgba(255,255,255,.45)}
+    textarea{min-height: 96px; resize: vertical}
+
+    .divider{height:1px; background: var(--line); margin:12px 0}
+
+    /* Alumni list */
+    .list{
+      display:grid;
+      gap:10px;
+      padding: 12px 12px 16px;
+    }
+    .tile{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      padding:12px 12px;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.16);
+      cursor:pointer;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .tile::before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(650px 120px at 15% 0%, rgba(214,179,108,.12), transparent 60%);
+      opacity: 0;
+      transition: opacity .15s ease;
+      pointer-events:none;
+    }
+    .tile:hover{
+      transform: translateY(-1px);
+      border-color: rgba(214,179,108,.38);
+      background: rgba(0,0,0,.20);
+    }
+    .tile:hover::before{opacity: 1}
+    .tile .left{display:flex; flex-direction:column; gap:6px; position:relative; z-index:1}
+    .tile .name{font-weight: 820; letter-spacing:.2px}
+    .tile .sub{
+      color: var(--muted);
+      font-size: 12px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .chip{
+      display:inline-flex; align-items:center; gap:8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 11px;
+      white-space:nowrap;
+    }
+    .chip.gold{border-color: rgba(214,179,108,.35); color: rgba(244,231,199,.9); background: rgba(214,179,108,.08)}
+    .chip.mint{border-color: rgba(111,231,197,.35); color: rgba(200,255,233,.95); background: rgba(111,231,197,.08)}
+    .tile .right{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:flex-end; position:relative; z-index:1}
+    .hint{color: var(--muted); font-size:12px; margin:8px 0 0 0}
+
+    /* Sidebar drawer profile */
+    .drawer{
+      position: fixed;
+      top:0; right:0;
+      height:100%;
+      width: min(520px, 92vw);
+      transform: translateX(110%);
+      transition: transform .22s ease;
+      z-index: 60;
+      border-left: 1px solid var(--line);
+      background:
+        radial-gradient(800px 500px at 20% 10%, rgba(255,138,91,.12), transparent 55%),
+        radial-gradient(800px 500px at 90% 25%, rgba(214,179,108,.12), transparent 60%),
+        linear-gradient(180deg, rgba(10,10,16,.98), rgba(10,10,16,.92));
+      box-shadow: var(--shadow);
+      overflow:auto;
+    }
+    .drawer.open{transform: translateX(0)}
+    .drawer .d-head{
+      position: sticky; top:0;
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:16px 16px;
+      border-bottom:1px solid var(--line);
+      background: rgba(10,10,16,.72);
+      backdrop-filter: blur(12px);
+      z-index:2;
+    }
+    .drawer .d-title{
+      display:flex; flex-direction:column; gap:4px;
+    }
+    .drawer .d-title strong{
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing:.2px;
+    }
+    .drawer .d-title span{
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing:.08em;
+      text-transform: uppercase;
+    }
+    .drawer .d-body{padding:16px 16px 24px}
+    .backdrop{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .20s ease;
+      z-index: 55;
+    }
+    .backdrop.show{
+      opacity:1;
+      pointer-events:auto;
+    }
+
+    .box{
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      padding:12px 12px;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    @media (max-width: 520px){
+      .kv{grid-template-columns:1fr}
+    }
+    .kv .k{
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 5px;
+      letter-spacing:.02em;
+    }
+    .kv .v{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: rgba(255,255,255,.88);
+      line-height: 1.35;
+    }
+
+    .section-title{
+      margin: 14px 0 8px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+    }
+    .section-title h4{
+      margin:0;
+      font-size: 12px;
+      letter-spacing:.14em;
+      text-transform: uppercase;
+      color: rgba(244,231,199,.9);
+    }
+
+    pre{
+      margin: 10px 0 0 0;
+      padding: 12px 12px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.22);
+      overflow:auto;
+      white-space: pre-wrap;
+      color: rgba(255,255,255,.88);
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      display:none;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center; justify-content:center;
+      padding:18px;
+      background: rgba(0,0,0,.55);
+      z-index: 80;
+    }
+    .modal.open{display:flex}
+    .modal .panel{
+      width:min(760px, 100%);
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+    }
+    .modal .m-head{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+    }
+    .modal .m-head strong{
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .modal .m-body{padding:14px 16px}
+    .modal .m-actions{
+      display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;
+      padding:14px 16px;
+      border-top:1px solid var(--line);
+    }
+
+    .warn{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      border-radius: 16px;
+      border:1px solid rgba(255,138,91,.28);
+      background: rgba(255,138,91,.08);
+      color: rgba(255,255,255,.90);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .footer{
+      margin-top: 16px;
+      color: var(--muted2);
+      font-size: 12px;
+      text-align:center;
+    }
+
+    /* Tiny micro-animations */
+    @media (prefers-reduced-motion: no-preference){
+      .fade-in{animation: fadeIn .35s ease both}
+      @keyframes fadeIn{from{opacity:0; transform: translateY(6px)} to{opacity:1; transform: translateY(0)}}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="noise"></div>
+
+  <div class="wrap fade-in">
+    <header class="topbar">
+      <div class="brand">
+        <div class="kicker">
+          <span class="badge"><span class="dot"></span> GE A · Connect</span>
+          <span>Réseau Alumni</span>
+        </div>
+        <h1>GEA Connect</h1>
+        <p>Un espace premium pour connecter les <strong>anciens</strong> et les <strong>nouveaux</strong> GEA : profils, mentorat, opportunités et événements.</p>
+      </div>
+
+      <div class="actions">
+        <button class="btn ghost" id="btnReset">Réinitialiser</button>
+        <button class="btn" id="btnExport">Exporter JSON</button>
+        <button class="btn primary" id="btnAddAlumni">Ajouter un ancien</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <h2>Annuaire & mises en relation, sans friction.</h2>
+          <p class="sub">Recherche intelligente · Filtres · Profils détaillés · Demandes d’échange prêtes à envoyer</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <div class="n" id="kpiShown">0</div>
+            <div class="t">Profils affichés</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="kpiMentors">0</div>
+            <div class="t">Mentors volontaires</div>
+          </div>
+          <div class="stat">
+            <div class="n" id="kpiOffers">0</div>
+            <div class="t">Opportunités</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <!-- Main: Directory -->
+      <section class="card">
+        <div class="card-head">
+          <h3>Annuaire</h3>
+          <div class="meta" id="resultsInfo">—</div>
+        </div>
+
+        <div class="card-body">
+          <div class="row">
+            <div class="field" style="flex:2 1 280px">
+              <label for="q">Recherche (nom, poste, entreprise, missions)</label>
+              <input id="q" placeholder="Ex : contrôle de gestion, RH, Deloitte, Montpellier…" />
+            </div>
+
+            <div class="field">
+              <label for="fPromo">Promotion</label>
+              <select id="fPromo"></select>
+            </div>
+
+            <div class="field">
+              <label for="fParcours">Parcours</label>
+              <select id="fParcours"></select>
+            </div>
+
+            <div class="field">
+              <label for="fSector">Secteur</label>
+              <select id="fSector"></select>
+            </div>
+
+            <div class="field">
+              <label for="fCity">Ville</label>
+              <select id="fCity"></select>
+            </div>
+          </div>
+
+          <p class="hint">Clique un profil pour ouvrir la fiche premium et générer une demande d’échange.</p>
+        </div>
+
+        <div class="list" id="alumniList"></div>
+      </section>
+
+      <!-- Side: Events + Offers -->
+      <aside class="card">
+        <div class="card-head">
+          <h3>Communauté</h3>
+          <div class="meta">événements & opportunités</div>
+        </div>
+
+        <div class="card-body">
+          <div class="section-title">
+            <h4>Événement à venir</h4>
+            <span class="chip gold">IUT · Montpellier</span>
+          </div>
+
+          <div class="box">
+            <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
+              <div>
+                <div style="font-family:var(--serif); font-weight:600; font-size:16px">Afterwork GEA/GEMA</div>
+                <div class="hint" style="margin-top:4px">Jeudi 9 avril 2026 · 18h00</div>
+              </div>
+              <span class="chip">Rencontres métiers</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="hint" style="margin:0">
+              Objectif : retours d’expérience, conseils stage/alternance, réseau.  
+              <span style="color:rgba(244,231,199,.88)">Invitez des anciens</span> et suivez les inscrits.
+            </div>
+
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+              <button class="btn primary" id="btnRSVP">Je participe</button>
+              <button class="btn" id="btnInvite">Inviter des anciens</button>
+            </div>
+          </div>
+
+          <div class="section-title" style="margin-top:16px">
+            <h4>Opportunités</h4>
+            <span class="chip mint">stage · alternance</span>
+          </div>
+
+          <div id="offersBox" style="display:grid; gap:10px;"></div>
+
+          <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap">
+            <button class="btn" id="btnAddOffer">Ajouter une opportunité</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="warn">
+            <div>⚠️</div>
+            <div>
+              <strong>Confidentialité / RGPD :</strong> évite d’afficher emails & téléphones.
+              Utilise plutôt un <strong>lien LinkedIn</strong> + un <strong>formulaire</strong>.
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer">Prototype premium · Données stockées localement (localStorage) · Export JSON disponible</div>
+  </div>
+
+  <!-- Backdrop + Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="d-head">
+      <div class="d-title">
+        <strong id="dName">Profil</strong>
+        <span id="dLine">—</span>
+      </div>
+      <button class="btn ghost" id="btnCloseDrawer">Fermer</button>
+    </div>
+
+    <div class="d-body">
+      <div class="box">
+        <div class="kv">
+          <div>
+            <div class="k">Promo / Parcours</div>
+            <div class="v" id="dPromo">—</div>
+          </div>
+          <div>
+            <div class="k">Ville</div>
+            <div class="v" id="dCity">—</div>
+          </div>
+          <div>
+            <div class="k">Poste</div>
+            <div class="v" id="dRole">—</div>
+          </div>
+          <div>
+            <div class="k">Entreprise</div>
+            <div class="v" id="dCompany">—</div>
+          </div>
+          <div>
+            <div class="k">Secteur</div>
+            <div class="v" id="dSector">—</div>
+          </div>
+          <div>
+            <div class="k">Mentorat</div>
+            <div class="v" id="dMentor">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <h4>Missions</h4>
+        <span class="chip" id="dTag">—</span>
+      </div>
+      <div class="box" id="dMissions" style="color:rgba(255,255,255,.86); line-height:1.45"></div>
+
+      <div class="section-title">
+        <h4>Parcours (diplômes)</h4>
+      </div>
+      <div class="box" id="dStudies" style="color:rgba(255,255,255,.86)"></div>
+
+      <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap">
+        <a class="btn" id="dLinkedIn" href="#" target="_blank" rel="noreferrer">LinkedIn</a>
+        <button class="btn" id="btnInviteOne">Inviter à l’événement</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="section-title">
+        <h4>Demander un échange</h4>
+        <span class="chip gold">message prêt</span>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Ton nom</label>
+          <input id="rqName" placeholder="Ex : Hanaé Thorin" />
+        </div>
+        <div class="field">
+          <label>Ta promo</label>
+          <input id="rqPromo" placeholder="Ex : BUT2 GEA 2026" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field" style="flex:2 1 220px">
+          <label>Objet</label>
+          <select id="rqTopic">
+            <option value="Orientation / métiers">Orientation / métiers</option>
+            <option value="Stage">Stage</option>
+            <option value="Alternance">Alternance</option>
+            <option value="Poursuite d’études">Poursuite d’études</option>
+            <option value="Réseautage">Réseautage</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Durée</label>
+          <select id="rqDuration">
+            <option>10 min</option>
+            <option selected>20 min</option>
+            <option>30 min</option>
+            <option>45 min</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Message</label>
+        <textarea id="rqMsg" placeholder="Contexte + question(s) + disponibilités (5–8 lignes)"></textarea>
+      </div>
+
+      <div style="display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; margin-top:10px">
+        <button class="btn" id="btnCopyReq">Copier</button>
+        <button class="btn primary" id="btnGenReq">Générer</button>
+      </div>
+
+      <pre id="rqOutput"></pre>
+    </div>
+  </aside>
+
+  <!-- Modal: Add Alumni -->
+  <div class="modal" id="modalAlumni" aria-hidden="true">
+    <div class="panel">
+      <div class="m-head">
+        <strong>Ajouter un ancien</strong>
+        <button class="btn ghost" id="closeAlumniModal">Fermer</button>
+      </div>
+      <div class="m-body">
+        <div class="row">
+          <div class="field">
+            <label>Prénom</label>
+            <input id="aFirst" placeholder="Camille" />
+          </div>
+          <div class="field">
+            <label>Nom</label>
+            <input id="aLast" placeholder="Dupont" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Promotion</label>
+            <input id="aPromo" placeholder="2022" />
+          </div>
+          <div class="field">
+            <label>Parcours</label>
+            <select id="aParcours">
+              <option>GEMA</option>
+              <option>GCF</option>
+              <option>GC2F</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ville</label>
+            <input id="aCity" placeholder="Montpellier" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Poste actuel</label>
+            <input id="aRole" placeholder="Assistant contrôleur de gestion" />
+          </div>
+          <div class="field">
+            <label>Secteur</label>
+            <select id="aSector">
+              <option>Finance / Contrôle</option>
+              <option>Comptabilité / Audit</option>
+              <option>RH</option>
+              <option>Marketing / Communication</option>
+              <option>Gestion de projet</option>
+              <option>Logistique</option>
+              <option>Banque / Assurance</option>
+              <option>Immobilier</option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Entreprise</label>
+            <input id="aCompany" placeholder="FDI Promotion" />
+          </div>
+          <div class="field">
+            <label>LinkedIn</label>
+            <input id="aLinkedIn" placeholder="https://www.linkedin.com/in/..." />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Missions</label>
+          <textarea id="aMissions" placeholder="3–5 lignes : reporting, coordination, tableaux de bord…"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label>Parcours après GEA (diplômes)</label>
+            <input id="aStudies" placeholder="BUT GEA → Licence Pro → Master…" />
+          </div>
+          <div class="field">
+            <label>Mentor volontaire ?</label>
+            <select id="aMentor">
+              <option value="yes">Oui</option>
+              <option value="no" selected>Non</option>
+            </select>
+          </div>
+        </div>
+
+        <p class="hint">Les données sont enregistrées sur ton navigateur (localStorage). En prod, tu mettrais une base de données.</p>
+      </div>
+      <div class="m-actions">
+        <button class="btn" id="clearAlumniForm">Vider</button>
+        <button class="btn primary" id="saveAlumni">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Offer -->
+  <div class="modal" id="modalOffer" aria-hidden="true">
+    <div class="panel">
+      <div class="m-head">
+        <strong>Ajouter une opportunité</strong>
+        <button class="btn ghost" id="closeOfferModal">Fermer</button>
+      </div>
+      <div class="m-body">
+        <div class="row">
+          <div class="field">
+            <label>Type</label>
+            <select id="oType">
+              <option>Stage</option>
+              <option>Alternance</option>
+              <option>Job étudiant</option>
+              <option>Mentorat</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Entreprise</label>
+            <input id="oCompany" placeholder="Cabinet / Banque / PME…" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label>Ville</label>
+            <input id="oCity" placeholder="Montpellier" />
+          </div>
+          <div class="field">
+            <label>Lien (LinkedIn/URL)</label>
+            <input id="oLink" placeholder="https://…" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="oDesc" placeholder="Missions, profil, dates, modalités… (5–8 lignes)"></textarea>
+        </div>
+      </div>
+      <div class="m-actions">
+        <button class="btn primary" id="saveOffer">Publier</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // -------------------------------------------------------
+    // Storage
+    // -------------------------------------------------------
+    const LS_ALUMNI = "gea_connect_alumni_v2";
+    const LS_OFFERS = "gea_connect_offers_v2";
+
+    const demoAlumni = [
+      {
+        id: crypto.randomUUID(),
+        firstName: "Inès",
+        lastName: "Martel",
+        promo: "2022",
+        parcours: "GEMA",
+        city: "Montpellier",
+        role: "Chef de projet",
+        sector: "Gestion de projet",
+        company: "Chronopost Healthcare",
+        missions: "Pilotage d’actions d’amélioration, coordination multi-interlocuteurs, documentation métier, suivi qualité et performance.",
+        studies: "BUT GEA → Master Management de Projet",
+        linkedin: "https://www.linkedin.com/",
+        mentor: true
+      },
+      {
+        id: crypto.randomUUID(),
+        firstName: "Yanis",
+        lastName: "Rouquette",
+        promo: "2021",
+        parcours: "GCF",
+        city: "Nîmes",
+        role: "Assistant contrôleur de gestion",
+        sector: "Finance / Contrôle",
+        company: "Groupe agroalimentaire",
+        missions: "Reporting, tableaux de bord, analyse des écarts, participation budget, recommandations opérationnelles.",
+        studies: "BUT GEA → Licence Pro → CDI",
+        linkedin: "https://www.linkedin.com/",
+        mentor: false
+      },
+      {
+        id: crypto.randomUUID(),
+        firstName: "Léa",
+        lastName: "Besson",
+        promo: "2020",
+        parcours: "GEMA",
+        city: "Lyon",
+        role: "Chargée RH",
+        sector: "RH",
+        company: "ETI industrielle",
+        missions: "Recrutement, onboarding, suivi administratif, appui formation, communication interne.",
+        studies: "BUT GEA → Bachelor RH → Master RH",
+        linkedin: "https://www.linkedin.com/",
+        mentor: true
+      }
+    ];
+
+    const demoOffers = [
+      {
+        id: crypto.randomUUID(),
+        type: "Stage",
+        company: "Cabinet d’expertise comptable",
+        city: "Montpellier",
+        link: "https://www.linkedin.com/",
+        desc: "Stage 8–12 semaines : saisie, rapprochements, suivi tableaux. Profil BUT GEA, rigueur et curiosité."
+      }
+    ];
+
+    function load(key, fallback){
+      const raw = localStorage.getItem(key);
+      if(!raw){
+        localStorage.setItem(key, JSON.stringify(fallback));
+        return [...fallback];
+      }
+      try{ return JSON.parse(raw) || []; }catch{ return []; }
+    }
+    function save(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
+
+    let alumni = load(LS_ALUMNI, demoAlumni);
+    let offers = load(LS_OFFERS, demoOffers);
+    let selected = null;
+
+    // -------------------------------------------------------
+    // Utils
+    // -------------------------------------------------------
+    const $ = (id)=>document.getElementById(id);
+
+    function escapeHtml(str){
+      return String(str ?? "").replace(/[&<>"']/g, (m)=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+      }[m]));
+    }
+    function uniqSorted(arr){
+      return [...new Set(arr.filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b),"fr"));
+    }
+    function nameOf(a){ return `${a.firstName} ${a.lastName}`.trim(); }
+
+    function matches(a, q){
+      if(!q) return true;
+      const hay = [
+        a.firstName, a.lastName, a.company, a.role, a.missions, a.sector, a.parcours, a.city, a.studies
+      ].join(" ").toLowerCase();
+      return hay.includes(q.toLowerCase().trim());
+    }
+
+    // -------------------------------------------------------
+    // Filters
+    // -------------------------------------------------------
+    function buildSelect(selectEl, values, placeholder="Tous"){
+      selectEl.innerHTML = "";
+      const o0 = document.createElement("option");
+      o0.value = "";
+      o0.textContent = placeholder;
+      selectEl.appendChild(o0);
+      values.forEach(v=>{
+        const o = document.createElement("option");
+        o.value = v;
+        o.textContent = v;
+        selectEl.appendChild(o);
+      });
+    }
+
+    function renderFilters(){
+      buildSelect($("fPromo"), uniqSorted(alumni.map(a=>a.promo)), "Toutes");
+      buildSelect($("fParcours"), uniqSorted(alumni.map(a=>a.parcours)), "Tous");
+      buildSelect($("fSector"), uniqSorted(alumni.map(a=>a.sector)), "Tous");
+      buildSelect($("fCity"), uniqSorted(alumni.map(a=>a.city)), "Toutes");
+    }
+
+    function getFiltered(){
+      const q = $("q").value.trim();
+      const promo = $("fPromo").value;
+      const parcours = $("fParcours").value;
+      const sector = $("fSector").value;
+      const city = $("fCity").value;
+
+      return alumni.filter(a=>{
+        if(promo && a.promo !== promo) return false;
+        if(parcours && a.parcours !== parcours) return false;
+        if(sector && a.sector !== sector) return false;
+        if(city && a.city !== city) return false;
+        if(!matches(a, q)) return false;
+        return true;
+      });
+    }
+
+    // -------------------------------------------------------
+    // Render list
+    // -------------------------------------------------------
+    function renderList(){
+      const items = getFiltered();
+      const list = $("alumniList");
+      list.innerHTML = "";
+
+      items.forEach(a=>{
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        tile.tabIndex = 0;
+        tile.setAttribute("role","button");
+        tile.addEventListener("click", ()=>openDrawer(a.id));
+        tile.addEventListener("keydown", (e)=>{ if(e.key==="Enter") openDrawer(a.id); });
+
+        tile.innerHTML = `
+          <div class="left">
+            <div class="name">${escapeHtml(nameOf(a))}</div>
+            <div class="sub">
+              <span class="chip gold">Promo ${escapeHtml(a.promo)}</span>
+              <span class="chip">${escapeHtml(a.parcours)}</span>
+              <span class="chip">${escapeHtml(a.sector)}</span>
+              <span class="chip">${escapeHtml(a.city)}</span>
+            </div>
+            <div class="hint" style="margin:0">${escapeHtml(a.role)} · ${escapeHtml(a.company)}</div>
+          </div>
+          <div class="right">
+            ${a.mentor ? `<span class="chip mint">Mentor</span>` : ``}
+            <span class="chip">Voir</span>
+          </div>
+        `;
+        list.appendChild(tile);
+      });
+
+      $("kpiShown").textContent = items.length;
+      $("kpiMentors").textContent = alumni.filter(a=>a.mentor).length;
+      $("kpiOffers").textContent = offers.length;
+      $("resultsInfo").textContent = `${items.length} / ${alumni.length}`;
+    }
+
+    // -------------------------------------------------------
+    // Offers
+    // -------------------------------------------------------
+    function renderOffers(){
+      const box = $("offersBox");
+      box.innerHTML = "";
+
+      if(!offers.length){
+        box.innerHTML = `<div class="hint">Aucune opportunité pour le moment.</div>`;
+        return;
+      }
+
+      offers.slice().reverse().forEach(o=>{
+        const el = document.createElement("div");
+        el.className = "box";
+        el.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap">
+            <div style="font-family:var(--serif); font-weight:600; font-size:15px">${escapeHtml(o.type)} · ${escapeHtml(o.company)}</div>
+            <span class="chip">${escapeHtml(o.city)}</span>
+          </div>
+          <div class="hint" style="margin-top:6px">${escapeHtml(o.desc)}</div>
+          <div style="margin-top:10px; display:flex; gap:10px; justify-content:space-between; flex-wrap:wrap">
+            <a class="btn" href="${o.link || "#"}" target="_blank" rel="noreferrer">Lien</a>
+            <button class="btn ghost" data-del="${o.id}">Supprimer</button>
+          </div>
+        `;
+        box.appendChild(el);
+      });
+
+      box.querySelectorAll("button[data-del]").forEach(btn=>{
+        btn.addEventListener("click", ()=>{
+          const id = btn.getAttribute("data-del");
+          offers = offers.filter(x=>x.id !== id);
+          save(LS_OFFERS, offers);
+          renderOffers();
+          renderList();
+        });
+      });
+    }
+
+    // -------------------------------------------------------
+    // Drawer profile
+    // -------------------------------------------------------
+    function openDrawer(id){
+      const a = alumni.find(x=>x.id===id);
+      if(!a) return;
+      selected = a;
+
+      $("dName").textContent = nameOf(a);
+      $("dLine").textContent = `${a.role} · ${a.company}`;
+      $("dPromo").textContent = `${a.promo} · ${a.parcours}`;
+      $("dCity").textContent = a.city || "—";
+      $("dRole").textContent = a.role || "—";
+      $("dCompany").textContent = a.company || "—";
+      $("dSector").textContent = a.sector || "—";
+      $("dMentor").textContent = a.mentor ? "✅ Mentor volontaire" : "—";
+      $("dMissions").innerHTML = escapeHtml(a.missions || "—").replace(/\n/g,"<br>");
+      $("dStudies").innerHTML = escapeHtml(a.studies || "—").replace(/\n/g,"<br>");
+      $("dTag").textContent = a.mentor ? "Mentorat disponible" : "Profil";
+
+      const link = a.linkedin || "#";
+      const aLink = $("dLinkedIn");
+      aLink.href = link;
+      aLink.style.opacity = a.linkedin ? "1" : ".55";
+
+      $("rqOutput").style.display = "none";
+      $("rqOutput").textContent = "";
+
+      $("backdrop").classList.add("show");
+      $("drawer").classList.add("open");
+      $("drawer").setAttribute("aria-hidden","false");
+    }
+
+    function closeDrawer(){
+      $("backdrop").classList.remove("show");
+      $("drawer").classList.remove("open");
+      $("drawer").setAttribute("aria-hidden","true");
+    }
+
+    $("btnCloseDrawer").addEventListener("click", closeDrawer);
+    $("backdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e)=>{ if(e.key==="Escape") closeDrawer(); });
+
+    $("btnInviteOne").addEventListener("click", ()=>{
+      if(!selected) return;
+      alert(`Invitation envoyée (prototype) à ${nameOf(selected)} pour l’afterwork.`);
+    });
+
+    // Request generation
+    $("btnGenReq").addEventListener("click", ()=>{
+      if(!selected) return;
+
+      const meName = $("rqName").value.trim() || "—";
+      const mePromo = $("rqPromo").value.trim() || "—";
+      const topic = $("rqTopic").value;
+      const duration = $("rqDuration").value;
+      const msg = $("rqMsg").value.trim() || "—";
+
+      const out =
+`DEMANDE D’ÉCHANGE — GEA Connect
+--------------------------------
+À : ${nameOf(selected)} (${selected.company})
+Canal : LinkedIn / formulaire
+
+De : ${meName}
+Promo : ${mePromo}
+
+Objet : ${topic}
+Durée : ${duration}
+
+Message :
+${msg}
+
+Lien profil : ${selected.linkedin || "—"}
+`;
+
+      $("rqOutput").style.display = "block";
+      $("rqOutput").textContent = out;
+    });
+
+    $("btnCopyReq").addEventListener("click", async ()=>{
+      const el = $("rqOutput");
+      if(el.style.display==="none") return alert("Génère d’abord la demande.");
+      try{
+        await navigator.clipboard.writeText(el.textContent);
+        alert("Copié dans le presse-papier.");
+      }catch{
+        alert("Copie auto impossible. Sélectionne le texte et copie manuellement.");
+      }
+    });
+
+    // -------------------------------------------------------
+    // Modals
+    // -------------------------------------------------------
+    function openModal(id){ $(id).classList.add("open"); $(id).setAttribute("aria-hidden","false"); }
+    function closeModal(id){ $(id).classList.remove("open"); $(id).setAttribute("aria-hidden","true"); }
+
+    // Add alumni modal
+    $("btnAddAlumni").addEventListener("click", ()=>openModal("modalAlumni"));
+    $("closeAlumniModal").addEventListener("click", ()=>closeModal("modalAlumni"));
+    $("modalAlumni").addEventListener("click", (e)=>{ if(e.target.id==="modalAlumni") closeModal("modalAlumni"); });
+
+    $("clearAlumniForm").addEventListener("click", ()=>{
+      ["aFirst","aLast","aPromo","aCity","aRole","aCompany","aLinkedIn","aMissions","aStudies"].forEach(id=>$(id).value="");
+      $("aParcours").value="GEMA";
+      $("aSector").value="Finance / Contrôle";
+      $("aMentor").value="no";
+    });
+
+    $("saveAlumni").addEventListener("click", ()=>{
+      const firstName = $("aFirst").value.trim();
+      const lastName = $("aLast").value.trim();
+      if(!firstName || !lastName) return alert("Prénom + nom obligatoires.");
+
+      const item = {
+        id: crypto.randomUUID(),
+        firstName,
+        lastName,
+        promo: $("aPromo").value.trim() || "—",
+        parcours: $("aParcours").value,
+        city: $("aCity").value.trim() || "—",
+        role: $("aRole").value.trim() || "—",
+        sector: $("aSector").value,
+        company: $("aCompany").value.trim() || "—",
+        missions: $("aMissions").value.trim() || "—",
+        studies: $("aStudies").value.trim() || "—",
+        linkedin: $("aLinkedIn").value.trim() || "",
+        mentor: $("aMentor").value === "yes"
+      };
+
+      alumni.unshift(item);
+      save(LS_ALUMNI, alumni);
+
+      closeModal("modalAlumni");
+      renderFilters();
+      renderList();
+      alert("Profil ajouté.");
+    });
+
+    // Offer modal
+    $("btnAddOffer").addEventListener("click", ()=>openModal("modalOffer"));
+    $("closeOfferModal").addEventListener("click", ()=>closeModal("modalOffer"));
+    $("modalOffer").addEventListener("click", (e)=>{ if(e.target.id==="modalOffer") closeModal("modalOffer"); });
+
+    $("saveOffer").addEventListener("click", ()=>{
+      const type = $("oType").value;
+      const company = $("oCompany").value.trim();
+      const city = $("oCity").value.trim();
+      const link = $("oLink").value.trim();
+      const desc = $("oDesc").value.trim();
+
+      if(!company || !city || !desc) return alert("Entreprise + ville + description obligatoires.");
+
+      offers.push({ id: crypto.randomUUID(), type, company, city, link, desc });
+      save(LS_OFFERS, offers);
+
+      $("oCompany").value=""; $("oCity").value=""; $("oLink").value=""; $("oDesc").value="";
+      closeModal("modalOffer");
+      renderOffers();
+      renderList();
+      alert("Opportunité publiée.");
+    });
+
+    // -------------------------------------------------------
+    // Top actions
+    // -------------------------------------------------------
+    $("btnExport").addEventListener("click", ()=>{
+      const payload = { alumni, offers, exportedAt: new Date().toISOString() };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "gea-connect-export.json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+
+    $("btnReset").addEventListener("click", ()=>{
+      if(!confirm("Réinitialiser les données (démo) ?")) return;
+      localStorage.removeItem(LS_ALUMNI);
+      localStorage.removeItem(LS_OFFERS);
+      alumni = load(LS_ALUMNI, demoAlumni);
+      offers = load(LS_OFFERS, demoOffers);
+      closeDrawer();
+      renderFilters();
+      renderOffers();
+      renderList();
+      alert("Réinitialisé.");
+    });
+
+    // Community buttons
+    $("btnRSVP").addEventListener("click", ()=> alert("Inscription enregistrée (prototype)."));
+    $("btnInvite").addEventListener("click", ()=> alert("Invitations envoyées (prototype) aux mentors + anciens filtrés."));
+
+    // Inputs rerender
+    ["q","fPromo","fParcours","fSector","fCity"].forEach(id=>{
+      $(id).addEventListener("input", renderList);
+      $(id).addEventListener("change", renderList);
+    });
+
+    // Init
+    function init(){
+      renderFilters();
+      renderOffers();
+      renderList();
+    }
+    init();
+  </script>
+</body>
+</html>
